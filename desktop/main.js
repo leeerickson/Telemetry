@@ -5,11 +5,12 @@ const crypto = require('crypto');
 const fs = require('fs');
 const net = require('net');
 const path = require('path');
+const license = require('./license');   // 30-day trial, then a registration code from streamingidiot.com
 
 const HOST = '127.0.0.1';
 const FIRST_PORT = 47600;
 const KEY = crypto.randomBytes(24).toString('hex');
-let php = null, win = null, baseUrl = '', cronTimer = null, quitting = false;
+let php = null, win = null, baseUrl = '', cronTimer = null, quitting = false, licensing = false;
 
 const resDir = app.isPackaged ? process.resourcesPath : __dirname;
 const appDir = path.join(resDir, 'app');
@@ -189,7 +190,11 @@ function buildMenu() {
       { type: 'separator' }, { role: 'togglefullscreen' }, { role: 'toggleDevTools' },
     ] },
     { role: 'windowMenu' },
-    { label: 'Help', submenu: [{ label: 'Telemetry Help', click: go('&view=manual') }] },
+    { label: 'Help', submenu: [
+      { label: 'Telemetry Help', click: go('&view=manual') },
+      { type: 'separator' },
+      { label: license.menuLabel(), click: async () => { await license.showWindow('menu', win); buildMenu(); } },
+    ] },
   ];
   Menu.setApplicationMenu(Menu.buildFromTemplate(template));
 }
@@ -200,6 +205,11 @@ if (!app.requestSingleInstanceLock()) {
   app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
   app.whenReady().then(async () => {
     try {
+      // Registration comes first: no point starting the server if the trial is over and the user quits.
+      licensing = true;
+      const allowed = await license.gate();
+      licensing = false;
+      if (!allowed) { app.quit(); return; }
       await startServer();
       await session.defaultSession.cookies.set({ url: baseUrl, name: 'tm_key', value: KEY, httpOnly: true, sameSite: 'strict' });
       buildMenu();
@@ -213,7 +223,7 @@ if (!app.requestSingleInstanceLock()) {
   });
   app.on('browser-window-created', (e, w) => wireContents(w));
   app.on('activate', () => { if (!win && php) createWindow(); });
-  app.on('window-all-closed', () => app.quit());
+  app.on('window-all-closed', () => { if (!licensing) app.quit(); });   // the registration window closes before the main one opens
   // Stop the server only once quitting is certain: a quit can still be cancelled by "Stay" on unsaved changes.
   app.on('will-quit', stopServer);
   process.on('exit', stopServer);

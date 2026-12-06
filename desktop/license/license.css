@@ -1,0 +1,36 @@
+/* Telemetry's console colours (the dark rail in the main window). */
+:root {
+  --bg: #1b2048; --panel: #232a5a; --line: #2e3566; --ink: #e8eaf6; --muted: #9aa1c9;
+  --accent: #2f54eb; --accent-hover: #4366f0; --ok: #34c77b; --bad: #ff6b6e;
+  --font: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 13px/1.45 var(--font); user-select: none; }
+main { padding: 22px 26px 20px; display: flex; flex-direction: column; height: 100%; }
+h1 { margin: 0 0 4px; font-size: 20px; font-weight: 600; letter-spacing: .01em; }
+.state { margin: 0 0 16px; color: var(--muted); }
+.state.ok { color: var(--ok); }
+label { font-weight: 500; margin: 0 0 5px; }
+input, textarea {
+  width: 100%; margin: 0 0 12px; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--line);
+  background: #141838; color: var(--ink); font: inherit; outline: none; user-select: text; resize: none;
+}
+textarea#code { font: 12px/1.5 var(--mono); }
+input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(47, 84, 235, .25); }
+.msg { margin: -4px 0 10px; padding: 7px 10px; border-radius: 7px; background: rgba(255, 107, 110, .12); color: #ffc9ca; }
+.msg.ok { background: rgba(52, 199, 123, .12); color: #b8f0d3; }
+.links, .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.actions { margin-top: auto; padding-top: 14px; }
+.grow { flex: 1; }
+button {
+  padding: 7px 13px; border-radius: 7px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  font: 500 12.5px var(--font); cursor: pointer;
+}
+button:hover { background: #2b3369; }
+button:disabled { opacity: .55; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary:hover { background: var(--accent-hover); }
+button.quiet { background: transparent; border-color: transparent; color: var(--muted); }
+button.quiet:hover { color: var(--ink); background: transparent; }
+[hidden] { display: none !important; }

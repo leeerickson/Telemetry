@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+<title>Register Telemetry</title>
+<link rel="stylesheet" href="license.css">
+</head>
+<body>
+  <main id="register">
+    <h1>Telemetry</h1>
+    <p id="state" class="state">Checking…</p>
+
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" placeholder="The email address your code was sent to" spellcheck="false">
+
+    <label for="code">Registration code</label>
+    <textarea id="code" rows="3" placeholder="Paste your registration code" spellcheck="false"></textarea>
+
+    <p id="msg" class="msg" role="status" hidden></p>
+
+    <div class="links">
+      <button id="page" type="button">Registration page</button>
+      <button id="request" type="button">Request a code…</button>
+      <button id="lost" type="button">Lost your code?</button>
+      <button id="paste" type="button">Paste</button>
+    </div>
+
+    <div class="actions">
+      <button id="remove" type="button" class="quiet" hidden>Remove registration</button>
+      <span class="grow"></span>
+      <button id="close" type="button">Quit</button>
+      <button id="go" type="button" class="primary">Register</button>
+    </div>
+  </main>
+
+  <main id="requestForm" hidden>
+    <h1>Request a registration code</h1>
+    <p class="state">Your code will be emailed to you and only works with that email address.</p>
+    <label for="rname">Name</label>
+    <input id="rname" type="text" autocomplete="name">
+    <label for="remail">Email</label>
+    <input id="remail" type="email" autocomplete="email" spellcheck="false">
+    <label for="rmsg">Message (optional)</label>
+    <textarea id="rmsg" rows="3" placeholder="How you'll use Telemetry"></textarea>
+    <p id="rmsgOut" class="msg" role="status" hidden></p>
+    <div class="actions">
+      <span class="grow"></span>
+      <button id="rback" type="button">Back</button>
+      <button id="rsend" type="button" class="primary">Send request</button>
+    </div>
+  </main>
+  <script src="license-ui.js"></script>
+</body>
+</html>
