@@ -181,6 +181,26 @@ t( Telemetry_Publish::summary_lines( [] ) === [] && Telemetry_Publish::summary_l
 Telemetry_Publish::forget( 'demo' );
 t( ! Telemetry_Publish::status( 'demo' )['ready'] && ! isset( $GLOBALS['opts'][ Telemetry_Publish::OPTION ]['demo'] ), 'deleting a channel forgets its address and key' );
 
+// ---- Sealing the key (the desktop app supplies the secret) ----
+Telemetry_Publish::save_settings( 'demo', [ 'endpoint' => 'https://api.example.com', 'key' => $KEY ] );
+t( $GLOBALS['opts'][ Telemetry_Publish::OPTION ]['demo']['key'] === $KEY, 'with no keychain secret the key is stored as typed' );
+putenv( 'TELEMETRY_VAULT_KEY=secret-one' );
+t( Telemetry_Publish::get_settings( 'demo' )['key'] === $KEY, 'a key stored before sealing still reads' );
+$stored = $GLOBALS['opts'][ Telemetry_Publish::OPTION ]['demo']['key'];
+t( strpos( $stored, Telemetry_Publish::SEALED ) === 0 && strpos( $stored, $KEY ) === false && strpos( base64_decode( substr( $stored, strlen( Telemetry_Publish::SEALED ) ) ), $KEY ) === false, 'and is sealed the first time it is read', $stored );
+t( Telemetry_Publish::get_settings( 'demo' )['key'] === $KEY && Telemetry_Publish::status( 'demo' )['ready'], 'a sealed key opens with the same secret' );
+t( Telemetry_Publish::seal( $KEY ) !== Telemetry_Publish::seal( $KEY ), 'sealing the same key twice gives different text' );
+Telemetry_Publish::save_settings( 'demo', [ 'endpoint' => 'https://api.example.com/v2', 'key' => '' ] );
+t( Telemetry_Publish::get_settings( 'demo' )['key'] === $KEY && strpos( $GLOBALS['opts'][ Telemetry_Publish::OPTION ]['demo']['key'], Telemetry_Publish::SEALED ) === 0, 'saving with the key left empty keeps it, still sealed' );
+Telemetry_Publish::save_settings( 'demo', [ 'endpoint' => 'https://api.example.com/v2', 'key' => 'another-key' ] );
+t( Telemetry_Publish::get_settings( 'demo' )['key'] === 'another-key' && strpos( json_encode( $GLOBALS['opts'][ Telemetry_Publish::OPTION ] ), 'another-key' ) === false, 'a newly typed key is sealed when saved' );
+putenv( 'TELEMETRY_VAULT_KEY=secret-two' );
+t( Telemetry_Publish::get_settings( 'demo' )['key'] === '' && ! Telemetry_Publish::status( 'demo' )['ready'] && Telemetry_Publish::status( 'demo' )['endpoint'] !== '', 'on another computer the key does not open: the address stays, the key must be typed again' );
+putenv( 'TELEMETRY_VAULT_KEY' );
+t( Telemetry_Publish::get_settings( 'demo' )['key'] === '', 'a sealed key never reads as a key when there is no secret' );
+t( Telemetry_Publish::open( Telemetry_Publish::SEALED . 'not base64!' ) === '' && Telemetry_Publish::open( Telemetry_Publish::SEALED . base64_encode( 'short' ) ) === '', 'damaged sealed text reads as no key' );
+Telemetry_Publish::save_settings( 'demo', [ 'endpoint' => '', 'key' => '' ] );
+
 t( $GLOBALS['real_calls'] === [], 'no test touched the network', json_encode( $GLOBALS['real_calls'] ) );
 
 echo "$p passed, $f failed\n";

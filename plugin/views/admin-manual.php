@@ -46,6 +46,13 @@ telemetry_app_open( 'manual', [ 'title' => 'Help' ] );
 
         <section id="whats-new">
             <h2>What's new</h2>
+            <h3>10.11</h3>
+            <ul>
+                <li><strong>Newer engine under the window.</strong> The desktop app moves from Electron 33 to Electron 45, which brings two years of security fixes. Nothing should look different. It now needs Windows 10 or later, or macOS 12 or later.</li>
+                <li><strong>The endpoint key is sealed.</strong> A key saved under <em>Settings &gt; AWS MediaTailor</em> is now stored sealed by the computer's own keychain. Keys saved earlier are sealed the next time Telemetry uses them. If you copy your data to another computer, type the key again there.</li>
+                <li>Installers downloaded by earlier updates are cleared away when Telemetry starts.</li>
+                <li>Builds always use the same, checked copy of PHP.</li>
+            </ul>
             <h3>10.10</h3>
             <ul>
                 <li><strong>Publish to an endpoint (optional).</strong> If you run a publishing endpoint in your AWS account, save its address and key under <em>Settings &gt; AWS MediaTailor</em> and the Publish window gains <em>Send to MediaTailor</em>: <strong>Check</strong> tests the schedule and changes nothing, <strong>Publish</strong> sends it. With no endpoint saved nothing changes and the script works as before. See <a href="#mt-endpoint">Publishing to an endpoint</a>. Contributed by NawabMahmood.</li>
@@ -596,7 +603,7 @@ aws mediatailor stop-channel --region us-east-1 --channel-name NAME</pre>
             </table>
             <ul>
                 <li><strong>What is sent.</strong> The same plan as <strong>Export &gt; MediaTailor plan (JSON)</strong>, covering the hours in <em>Schedule ahead</em>, with the channel name. A schedule with errors (for example no filler slate) is not sent.</li>
-                <li><strong>The key.</strong> It is kept on this computer with Telemetry's other settings, not encrypted, and is sent only to the address you saved, over HTTPS. It is never written into an export, the script, a backup or the activity log, and it is never shown again after you save it. Point the address at a different server and the key is forgotten until you type the new one.</li>
+                <li><strong>The key.</strong> It is kept on this computer with Telemetry's other settings, sealed by the computer's own keychain so that a copy of the data file opened on another computer or account does not give it up (there, or with the portable version moved to another computer, type the key again). It is sent only to the address you saved, over HTTPS. It is never written into an export, the script, a backup or the activity log, and it is never shown again after you save it. Point the address at a different server and the key is forgotten until you type the new one.</li>
                 <li><strong>It sends when you press Publish.</strong> Telemetry does not publish on a timer. Publish again before the hours in <em>Schedule ahead</em> run out, unless your endpoint keeps the channel fed by itself.</li>
                 <li>Every publish is recorded in the activity log on the <strong>Health</strong> screen.</li>
             </ul>

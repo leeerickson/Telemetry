@@ -149,6 +149,15 @@ async function check(manual) {
   } finally { busy = false; }
 }
 
+// Installers downloaded for earlier updates are no longer needed once the app has started again.
+function tidy() {
+  try {
+    for (const name of fs.readdirSync(os.tmpdir())) {
+      if (name.startsWith('telemetry-update-')) fs.rmSync(path.join(os.tmpdir(), name), { recursive: true, force: true });
+    }
+  } catch (e) { /* nothing to tidy, or not allowed to */ }
+}
+
 function menuItems() {
   return [
     { label: 'Check for Updates…', click: () => check(true) },
@@ -159,6 +168,7 @@ function menuItems() {
 // Called once the main window is up. Looks quietly a few seconds later, unless it was switched off.
 function start(windowGetter) {
   getWindow = windowGetter;
+  tidy();
   if (app.isPackaged && readPrefs().auto) setTimeout(() => check(false).catch(() => {}), 8000);
 }
 

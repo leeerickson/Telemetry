@@ -27,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
+        with: { node-version: 22 }
       - name: Put the plugin inside the app
         run: mkdir -p desktop/app/plugin && cp -R plugin/telemetry.php plugin/includes plugin/views plugin/assets plugin/languages desktop/app/plugin/
       - name: Install
@@ -69,7 +69,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
+        with: { node-version: 22 }
       - name: Put the plugin inside the app
         shell: bash
         run: mkdir -p desktop/app/plugin && cp -R plugin/telemetry.php plugin/includes plugin/views plugin/assets plugin/languages desktop/app/plugin/

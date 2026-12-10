@@ -23,10 +23,10 @@ const targets = process.argv.slice(2).length ? process.argv.slice(2) : ['win32-x
           ? { appleApiKey: process.env.APPLE_API_KEY, appleApiKeyId: process.env.APPLE_API_KEY_ID, appleApiIssuer: process.env.APPLE_API_ISSUER }
           : (process.env.APPLE_ID ? { appleId: process.env.APPLE_ID, appleIdPassword: process.env.APPLE_APP_PASSWORD, teamId: process.env.APPLE_TEAM_ID } : undefined),
       } : {}),
-      afterCopyExtraResources: [(buildPath, v, p, a, done) => {
+      afterCopyExtraResources: [async ({ buildPath }) => {
         // extraResource copies the folder under its own name (e.g. "win32-x64"); the app expects "php".
         const walk = (d) => { for (const f of fs.readdirSync(d)) { const full = path.join(d, f); if (f === t && fs.statSync(full).isDirectory()) { fs.renameSync(full, path.join(d, 'php')); return true; } if (fs.statSync(full).isDirectory() && walk(full)) return true; } return false; };
-        walk(buildPath); done();
+        walk(buildPath);
       }],
     });
     console.log('Built ' + out.join(', '));

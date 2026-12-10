@@ -1,5 +1,5 @@
 // Telemetry desktop shell: starts the bundled PHP server on this computer only and shows it in a window.
-const { app, BrowserWindow, Menu, shell, dialog, session } = require('electron');
+const { app, BrowserWindow, Menu, shell, dialog, session, safeStorage } = require('electron');
 const { spawn } = require('child_process');
 const crypto = require('crypto');
 const fs = require('fs');
@@ -52,6 +52,27 @@ function phpArgs() {
   return args;
 }
 
+// A secret that only this user on this computer can read back: it is kept encrypted by the system's
+// keychain (Windows data protection, the Mac Keychain). PHP uses it to seal saved keys, so a copy of
+// the data file does not carry them. '' where there is no keychain; keys are then stored as typed.
+let vault = '';
+async function openVault() {
+  try {
+    if (!(await safeStorage.isAsyncEncryptionAvailable())) return;
+    if (process.platform === 'linux' && safeStorage.getSelectedStorageBackend() === 'basic_text') return;
+    const file = path.join(app.getPath('userData'), 'vault.bin');
+    let secret = '';
+    if (fs.existsSync(file)) {
+      try { secret = (await safeStorage.decryptStringAsync(fs.readFileSync(file))).result || ''; } catch (e) { secret = ''; }   // made on another computer or account
+    }
+    if (!secret) {
+      secret = crypto.randomBytes(32).toString('base64');
+      fs.writeFileSync(file, await safeStorage.encryptStringAsync(secret), { mode: 0o600 });
+    }
+    vault = secret;
+  } catch (e) { vault = ''; }
+}
+
 function phpEnv() {
   const env = Object.assign({}, process.env, {
     TELEMETRY_DATA_DIR: dataDir,
@@ -59,6 +80,7 @@ function phpEnv() {
     TELEMETRY_BASE_URL: baseUrl,
     TELEMETRY_TZ: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC',
   });
+  if (vault) env.TELEMETRY_VAULT_KEY = vault; else delete env.TELEMETRY_VAULT_KEY;
   const ca = path.join(appDir, 'cacert.pem');
   if (fs.existsSync(ca)) env.TELEMETRY_CA_BUNDLE = ca;
   if (process.platform !== 'win32') env.PHP_CLI_SERVER_WORKERS = '4';
@@ -241,6 +263,7 @@ if (!app.requestSingleInstanceLock()) {
     try {
       createSplash();
       progress(8, 'Starting the built-in server', 45);
+      await openVault();
       await startServer();
       progress(48, 'Opening your schedules', 68);
       await session.defaultSession.cookies.set({ url: baseUrl, name: 'tm_key', value: KEY, httpOnly: true, sameSite: 'strict' });

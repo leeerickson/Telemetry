@@ -540,9 +540,13 @@ the three most common with a count, instead of the bare number.
 
 ### 12.5 The key
 
-- It is kept on this computer with Telemetry's other settings. It is **not encrypted**, so anyone who can
-  read Telemetry's data folder can read it. Use a key made only for this endpoint, and replace it if the
-  computer is lost.
+- It is kept on this computer with Telemetry's other settings, sealed with a secret held by the
+  computer's own keychain (Windows data protection, the Mac Keychain). A copy of the data file opened
+  on another computer or account does not give up the key: the address is kept and the key has to be
+  typed again. This also applies to the portable version moved to another computer. On a system with
+  no keychain (some Linux desktops) the key is stored as typed. Anyone signed in as you on this
+  computer can still use it, so use a key made only for this endpoint and replace it if the computer
+  is lost.
 - It is sent only in the `x-telemetry-key` header, only to the address you saved, and only over HTTPS.
   (Plain `http://` is accepted for `127.0.0.1` and `localhost` only, for testing an endpoint on the same
   computer.)

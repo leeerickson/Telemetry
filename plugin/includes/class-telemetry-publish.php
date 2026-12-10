@@ -29,6 +29,7 @@ class Telemetry_Publish {
     const PATH     = '/v1/schedule';
     const TIMEOUT  = 40;    // seconds: the endpoint may measure every video before it answers
     const KEY_MAX  = 512;
+    const SEALED   = 'tm-sealed-v1:';   // marks a key stored sealed
     const SHOW_MAX = 12;    // problems listed before "and N more"
     const TEXT_MAX = 300;   // characters kept of each line the endpoint sends back
 
@@ -40,7 +41,14 @@ class Telemetry_Publish {
         $all = get_option( self::OPTION, [] );
         $s   = is_array( $all[ $channel_key ] ?? null ) ? $all[ $channel_key ] : [];
         $endpoint = self::clean_endpoint( $s['endpoint'] ?? '' );
-        return [ 'endpoint' => is_string( $endpoint ) ? $endpoint : '', 'key' => self::clean_key( $s['key'] ?? '' ) ];
+        $stored = is_string( $s['key'] ?? null ) ? $s['key'] : '';
+        $key    = self::open( $stored );
+        // A key saved before sealing existed (or while it wasn't available) is sealed the first time it is read.
+        if ( $key !== '' && strpos( $stored, self::SEALED ) !== 0 && self::vault() !== '' ) {
+            $all[ $channel_key ]['key'] = self::seal( $key );
+            update_option( self::OPTION, $all, false );
+        }
+        return [ 'endpoint' => is_string( $endpoint ) ? $endpoint : '', 'key' => $key ];
     }
 
     /**
@@ -70,9 +78,40 @@ class Telemetry_Publish {
         $all = get_option( self::OPTION, [] );
         if ( ! is_array( $all ) ) $all = [];
         if ( $endpoint === '' ) unset( $all[ $channel_key ] );
-        else $all[ $channel_key ] = [ 'endpoint' => $endpoint, 'key' => $key ];
+        else $all[ $channel_key ] = [ 'endpoint' => $endpoint, 'key' => self::seal( $key ) ];
         update_option( self::OPTION, $all, false );
         return $note;
+    }
+
+    /**
+     * The desktop app hands PHP a secret that it keeps in the computer's own keychain (Windows
+     * data protection, the Mac Keychain). With it, keys are stored sealed, so a copy of the data
+     * file does not carry a usable key. Without it (no keychain) keys are stored as typed.
+     */
+    private static function vault() {
+        $secret = getenv( 'TELEMETRY_VAULT_KEY' );
+        if ( ! is_string( $secret ) || $secret === '' || ! function_exists( 'sodium_crypto_secretbox' ) ) return '';
+        return sodium_crypto_generichash( $secret, '', SODIUM_CRYPTO_SECRETBOX_KEYBYTES );
+    }
+
+    /** A key as it is written to the data file. */
+    public static function seal( $key ) {
+        $key   = self::clean_key( $key );
+        $vault = self::vault();
+        if ( $key === '' || $vault === '' ) return $key;
+        $nonce = random_bytes( SODIUM_CRYPTO_SECRETBOX_NONCEBYTES );
+        return self::SEALED . base64_encode( $nonce . sodium_crypto_secretbox( $key, $nonce, $vault ) );
+    }
+
+    /** The key from what was stored. '' when it was sealed on another computer or account: it has to be typed again. */
+    public static function open( $stored ) {
+        $stored = (string) $stored;
+        if ( strpos( $stored, self::SEALED ) !== 0 ) return self::clean_key( $stored );
+        $vault = self::vault();
+        $raw   = base64_decode( substr( $stored, strlen( self::SEALED ) ), true );
+        if ( $vault === '' || $raw === false || strlen( $raw ) <= SODIUM_CRYPTO_SECRETBOX_NONCEBYTES ) return '';
+        $key = sodium_crypto_secretbox_open( substr( $raw, SODIUM_CRYPTO_SECRETBOX_NONCEBYTES ), substr( $raw, 0, SODIUM_CRYPTO_SECRETBOX_NONCEBYTES ), $vault );
+        return $key === false ? '' : self::clean_key( $key );
     }
 
     /** Forgets a channel's address and key (the channel was deleted). */
