@@ -46,6 +46,10 @@ telemetry_app_open( 'manual', [ 'title' => 'Help' ] );
 
         <section id="whats-new">
             <h2>What's new</h2>
+            <h3>10.10</h3>
+            <ul>
+                <li><strong>Publish to an endpoint (optional).</strong> If you run a publishing endpoint in your AWS account, save its address and key under <em>Settings &gt; AWS MediaTailor</em> and the Publish window gains <em>Send to MediaTailor</em>: <strong>Check</strong> tests the schedule and changes nothing, <strong>Publish</strong> sends it. With no endpoint saved nothing changes and the script works as before. See <a href="#mt-endpoint">Publishing to an endpoint</a>. Contributed by NawabMahmood.</li>
+            </ul>
             <h3>10.9</h3>
             <ul>
                 <li><strong>Updates from inside the app.</strong> A few seconds after it opens, Telemetry looks on its GitHub release page for a newer version and tells you if there is one. On an installed Windows copy, <em>Download and install</em> fetches the installer, checks that it is signed by the same publisher as the copy you are running, then closes, updates and reopens. The portable version and the Mac app open the download page instead. <em>Skip this version</em> stops the reminder until the next one.</li>
