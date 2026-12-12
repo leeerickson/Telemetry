@@ -6,8 +6,6 @@ statement of who published the app. Once the accounts exist, the workflow in
 `.github/workflows/desktop-release.yml` builds, signs and uploads the apps on GitHub's own
 Mac and Windows machines.
 
-That workflow has not been run yet. Expect to adjust it on the first run.
-
 ## Mac
 
 1. Join the Apple Developer Program (a yearly fee) at developer.apple.com/programs.
@@ -15,18 +13,20 @@ That workflow has not been run yet. Expect to adjust it on the first run.
    download it, open it in Keychain Access and export it with its private key as a `.p12` file
    with a password.
 3. At appleid.apple.com, create an **app-specific password** (used to notarize).
-4. Add these repository secrets (Settings > Secrets and variables > Actions):
+4. Add these repository secrets (Settings > Secrets and variables > Actions). They have the same
+   names as in StreamScope, which already signs its Mac app, so the same values work here:
 
 | Secret | Value |
 |---|---|
-| `MAC_CERT_P12` | The `.p12` file, base64-encoded (`base64 -i cert.p12 | pbcopy`) |
+| `MAC_CERT_P12_BASE64` | The `.p12` file, base64-encoded (`base64 -i cert.p12 | pbcopy`) |
 | `MAC_CERT_PASSWORD` | The password you set on the `.p12` |
 | `APPLE_TEAM_ID` | Your 10-character Team ID (Membership page) |
 | `APPLE_ID` | The Apple ID email of the developer account |
 | `APPLE_APP_PASSWORD` | The app-specific password from step 3 |
 
 The build signs every program inside the app, including the bundled PHP, with the hardened
-runtime, then sends it to Apple to be notarized and staples the result.
+runtime, then sends it to Apple to be notarized and staples the result. Without
+`MAC_CERT_P12_BASE64` and `APPLE_TEAM_ID` the Mac apps are built unsigned, and the release notes say so.
 
 ## Windows
 
