@@ -1,6 +1,6 @@
 // Renders desktop/build/icon.svg and icon-small.svg into icon.png, icon.ico and icon.icns.
 //   node desktop/tools/make-icons.js          (needs Playwright with Chromium, used only to draw the SVGs)
-// Sizes up to 32 px use the simplified drawing, as StreamScope does, so the icon stays clear on a taskbar.
+// Sizes up to 48 px use the simplified drawing, as StreamScope does, so the icon stays clear on a taskbar.
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const dir = path.join(__dirname, '..', 'build');
 const big = fs.readFileSync(path.join(dir, 'icon.svg'), 'utf8'), small = fs.readFileSync(path.join(dir, 'icon-small.svg'), 'utf8');
@@ -8,7 +8,7 @@ const big = fs.readFileSync(path.join(dir, 'icon.svg'), 'utf8'), small = fs.read
   const b = await chromium.launch(); const png = {};
   for (const n of [16, 24, 32, 48, 64, 128, 256, 512, 1024]) {
     const p = await b.newPage({ viewport: { width: n, height: n } });
-    await p.setContent(`<body style="margin:0;background:transparent"><div style="width:${n}px;height:${n}px">${(n <= 32 ? small : big).replace('<svg ', `<svg width="${n}" height="${n}" `)}</div></body>`);
+    await p.setContent(`<body style="margin:0;background:transparent"><div style="width:${n}px;height:${n}px">${(n <= 48 ? small : big).replace('<svg ', `<svg width="${n}" height="${n}" `)}</div></body>`);
     png[n] = await p.screenshot({ omitBackground: true }); await p.close();
   }
   await b.close();
