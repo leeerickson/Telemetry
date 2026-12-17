@@ -46,6 +46,11 @@ telemetry_app_open( 'manual', [ 'title' => 'Help' ] );
 
         <section id="whats-new">
             <h2>What's new</h2>
+            <h3>Next release</h3>
+            <ul>
+                <li><strong>One look across the Broadcast Tools.</strong> Telemetry is now SI Telemetry and wears the look every Streaming Idiot broadcast app shares: the dark theme uses the purple-navy ground and glass panels of the SI plugins, headlines and the SI TELEMETRY wordmark are set in Bai Jamjuree, and orange stays Telemetry's accent. The light theme is unchanged.</li>
+                <li><strong>New icon.</strong> The SI emblem that every tool now shares: a tilted orange tile with speed streaks and a TV glyph, with simpler art at small sizes for the taskbar.</li>
+            </ul>
             <h3>10.11</h3>
             <ul>
                 <li><strong>Newer engine under the window.</strong> The desktop app moves from Electron 33 to Electron 45, which brings two years of security fixes. Nothing should look different. It now needs Windows 10 or later, or macOS 12 or later.</li>

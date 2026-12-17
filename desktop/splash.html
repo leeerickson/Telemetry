@@ -3,18 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src file:; img-src data:">
-<title>Telemetry is starting</title>
+<title>SI Telemetry is starting</title>
 <style>
-  /* The start-up window: the Streaming Idiot stage (navy, one bright signal) with the app icon and wordmark. */
+  /* The start-up window: the SI plugin ground every Broadcast Tools app shares, with the SI emblem and wordmark. */
   html, body { margin: 0; height: 100%; overflow: hidden; }
-  body { background: radial-gradient(ellipse 120% 90% at 85% -20%, #1f2560, #0e1030 62%); color: #fff; font-family: "Inter", "Segoe UI", system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; user-select: none; -webkit-app-region: drag; cursor: default; }
+  body { background: radial-gradient(ellipse 120% 90% at 85% -20%, #2e2b52, #23213d 62%); color: #fff; font-family: "Inter", "Segoe UI", system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; user-select: none; -webkit-app-region: drag; cursor: default; }
   body::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, #fd8338, #db3aa1 52%, #8c2ce9); }
-  .mark { display: flex; align-items: center; gap: 18px; }
-  .mark svg { width: 84px; height: 84px; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .45)); }
-  h1 { margin: 0; font: 800 40px/1 "Syne", "Inter", "Segoe UI", sans-serif; letter-spacing: -0.02em; }
-  .by { margin-top: 9px; font-size: 9px; font-weight: 700; letter-spacing: .26em; color: #9591ac; }
+  .mark { display: flex; align-items: center; gap: 8px; }
+  .mark svg { width: 104px; height: 104px; }
+  h1 { margin: 0; font: 600 38px/1 "Bai Jamjuree", "Inter", "Segoe UI", sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+  h1 span { background: linear-gradient(90deg, #ff9a3d, #ff5a2a); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .by { margin-top: 9px; font-size: 9px; font-weight: 700; letter-spacing: .26em; color: #a9a5c4; }
   .load { width: 300px; margin-top: 34px; }
-  .track { height: 6px; border-radius: 3px; background: #2a2e58; overflow: hidden; }
+  .track { height: 6px; border-radius: 3px; background: #16152a; overflow: hidden; }
   .fill { height: 100%; width: 0; border-radius: 3px; background: #fb923c; transition: width .18s linear; }
   .row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 10px; font-size: 12.5px; color: #d4d1e6; }
   .pct { font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
@@ -24,19 +25,25 @@
 </head>
 <body>
   <div class="mark">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true">
-      <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa24a"/><stop offset="1" stop-color="#f1592a"/></linearGradient></defs>
-      <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#bg)"/>
-      <circle cx="128" cy="120" r="76" fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-width="14"/>
-      <path d="M128 44 A76 76 0 0 1 199 147" fill="none" stroke="#14183c" stroke-width="14" stroke-linecap="round"/>
-      <path d="M106 82 L170 120 L106 158 Z" fill="#ffffff" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/>
-      <rect x="62" y="204" width="44" height="22" rx="6" fill="#ffffff" fill-opacity=".92"/>
-      <rect x="113" y="204" width="30" height="22" rx="6" fill="#14183c"/>
-      <rect x="150" y="204" width="36" height="22" rx="6" fill="#ffffff" fill-opacity=".92"/>
-    </svg>
-    <div><h1>Telemetry</h1><div class="by">BY STREAMING IDIOT</div></div>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><defs>
+    <linearGradient id="telemetryFbg" gradientUnits="userSpaceOnUse" x1="77.99999999999997" y1="53.0" x2="246.0" y2="143.0"><stop offset="0" stop-color="#ff9a3d"/><stop offset="1" stop-color="#ff5a2a"/></linearGradient>
+    <linearGradient id="telemetryFgloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity=".02"/></linearGradient>
+    <linearGradient id="telemetryFbevel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+    <linearGradient id="telemetryFstreak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff9a3d" stop-opacity="0"/><stop offset="1" stop-color="#ff9a3d" stop-opacity="1"/></linearGradient>
+    <filter id="telemetryFblur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs><rect x="36.6" y="76.6" width="75.0" height="12.8" rx="6.4" fill="url(#telemetryFstreak)" opacity="0.95"/><rect x="14.0" y="111.5" width="97.6" height="15.0" rx="7.5" fill="url(#telemetryFstreak)" opacity="1"/><rect x="27.6" y="148.6" width="84.0" height="12.8" rx="6.4" fill="url(#telemetryFstreak)" opacity="0.9"/><rect x="57.6" y="179.8" width="54.0" height="10.5" rx="5.3" fill="url(#telemetryFstreak)" opacity="0.7"/><circle cx="41.0" cy="188.0" r="6.8" fill="#ff9a3d" opacity=".8"/>
+  <g transform="rotate(-3.5 162.0 128.0)">
+    <rect x="77.99999999999997" y="60.5" width="168.00000000000003" height="150" rx="39.0" fill="#000" opacity=".35" filter="url(#telemetryFblur)"/>
+    <rect x="77.99999999999997" y="53.0" width="168.00000000000003" height="150" rx="39.0" fill="url(#telemetryFbg)"/>
+    <rect x="79.99999999999997" y="55.0" width="164.00000000000003" height="72.0" rx="31.200000000000003" fill="url(#telemetryFgloss)"/>
+    <rect x="78.99999999999997" y="54.0" width="166.00000000000003" height="148" rx="39.0" fill="none" stroke="url(#telemetryFbevel)" stroke-width="2"/>
+    <circle cx="109.49999999999997" cy="83.0" r="10.500000000000002" fill="#ffcc9e" opacity=".95"/>
+    <g transform="translate(169.54 132.5) scale(1.05)" opacity=".28"><rect x="-44" y="-22" width="88" height="62" rx="12" stroke="#000" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/><path d="M-20 -46 L0 -24 L20 -46" stroke="#000" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/><path d="M-9 -3 L15 9 L-9 21 Z" fill="#000" stroke="#000" stroke-width="6" stroke-linejoin="round"/></g>
+    <g transform="translate(167.04 129.0) scale(1.05)"><rect x="-44" y="-22" width="88" height="62" rx="12" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/><path d="M-20 -46 L0 -24 L20 -46" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/><path d="M-9 -3 L15 9 L-9 21 Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/></g>
+  </g></svg>
+    <div><h1>SI <span>Telemetry</span></h1><div class="by">BY STREAMING IDIOT</div></div>
   </div>
-  <div class="load" role="progressbar" aria-label="Starting Telemetry" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar">
+  <div class="load" role="progressbar" aria-label="Starting SI Telemetry" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar">
     <div class="track"><div class="fill" id="fill"></div></div>
     <div class="row"><span id="step">Starting…</span><span class="pct" id="pct">0%</span></div>
   </div>
@@ -48,7 +55,7 @@
   if (q.get('v')) document.getElementById('ver').textContent = 'Version ' + q.get('v');
   if (q.get('fonts')) {   // the fonts that ship with the app; without them the system font is used
     var st = document.createElement('style'), f = q.get('fonts');
-    st.textContent = '@font-face{font-family:"Syne";font-weight:800;src:url("' + f + '/syne/syne-latin-800-normal.woff2") format("woff2")}'
+    st.textContent = '@font-face{font-family:"Bai Jamjuree";font-weight:600;src:url("' + f + '/bai-jamjuree/bai-jamjuree-600.woff2") format("woff2")}'
       + '@font-face{font-family:"Inter";font-weight:400;src:url("' + f + '/inter/inter-latin-400-normal.woff2") format("woff2")}'
       + '@font-face{font-family:"Inter";font-weight:700;src:url("' + f + '/inter/inter-latin-700-normal.woff2") format("woff2")}';
     document.head.appendChild(st);
