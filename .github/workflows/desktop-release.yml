@@ -228,7 +228,7 @@ jobs:
         with:
           tag_name: ${{ env.TAG }}
           target_commitish: ${{ github.sha }}
-          name: Telemetry ${{ env.TAG }}
+          name: SI Telemetry ${{ env.TAG }}
           body: |
             ## Downloads
 

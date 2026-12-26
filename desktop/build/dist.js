@@ -12,6 +12,9 @@ const targets = process.argv.slice(2).length ? process.argv.slice(2) : ['win32-x
     const out = await packager({
       dir: root, out: path.join(root, 'dist'), overwrite: true, platform, arch,
       name: 'Telemetry', appBundleId: 'app.telemetry.desktop', appCategoryType: 'public.app-category.video',
+      // shown name; the folder, exe and data paths stay "Telemetry"
+      extendInfo: { CFBundleDisplayName: 'SI Telemetry', CFBundleName: 'SI Telemetry' },
+      win32metadata: { ProductName: 'SI Telemetry', FileDescription: 'SI Telemetry' },
       icon: fs.existsSync(icon + '.png') ? icon : undefined, asar: true, prune: true,
       ignore: [/^\/app($|\/)/, /^\/php($|\/)/, /^\/php-dl($|\/)/, /^\/dist($|\/)/, /^\/build($|\/)/, /^\/tools($|\/)/, /^\/README/],
       extraResource: [path.join(root, 'app'), phpDir],
