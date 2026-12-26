@@ -6,7 +6,7 @@
 
 [Setup]
 AppId={{6F0B6C1E-6C0B-4E2B-9A53-3C7E2B1D7A10}
-AppName=Telemetry
+AppName=SI Telemetry
 AppVersion={#AppVersion}
 AppPublisher=Kenneth Erickson
 DefaultDirName={autopf}\Telemetry
@@ -21,7 +21,7 @@ OutputDir=..\dist
 OutputBaseFilename=Telemetry-Setup
 SetupIconFile=icon.ico
 UninstallDisplayIcon={app}\Telemetry.exe
-UninstallDisplayName=Telemetry
+UninstallDisplayName=SI Telemetry
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
@@ -33,9 +33,14 @@ Name: "desktopicon"; Description: "Put a shortcut on the Desktop"; GroupDescript
 [Files]
 Source: "..\dist\Telemetry-win32-x64\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
 
+[InstallDelete]
+; shortcuts from versions before the SI name
+Type: files; Name: "{autoprograms}\Telemetry.lnk"
+Type: files; Name: "{autodesktop}\Telemetry.lnk"
+
 [Icons]
-Name: "{autoprograms}\Telemetry"; Filename: "{app}\Telemetry.exe"
-Name: "{autodesktop}\Telemetry"; Filename: "{app}\Telemetry.exe"; Tasks: desktopicon
+Name: "{autoprograms}\SI Telemetry"; Filename: "{app}\Telemetry.exe"
+Name: "{autodesktop}\SI Telemetry"; Filename: "{app}\Telemetry.exe"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\Telemetry.exe"; Description: "Open Telemetry"; Flags: nowait postinstall skipifsilent

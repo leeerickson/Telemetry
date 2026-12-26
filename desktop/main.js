@@ -115,7 +115,7 @@ async function startServer() {
   });
   php.on('exit', (code) => {
     php = null;
-    if (!quitting) { dialog.showErrorBox('Telemetry', 'The built-in server stopped (code ' + code + '). Telemetry will close. Your data is safe.'); app.quit(); }
+    if (!quitting) { dialog.showErrorBox('SI Telemetry', 'The built-in server stopped (code ' + code + '). Telemetry will close. Your data is safe.'); app.quit(); }
   });
   await waitForServer(port, Date.now() + 15000);
 }
@@ -148,7 +148,7 @@ const splashShownAt = Date.now();
 function createSplash() {
   splash = new BrowserWindow({
     width: 520, height: 320, frame: false, resizable: false, maximizable: false, minimizable: false, fullscreenable: false,
-    center: true, show: false, skipTaskbar: false, backgroundColor: '#0e1030', title: 'Telemetry is starting',
+    center: true, show: false, skipTaskbar: false, backgroundColor: '#0e1030', title: 'SI Telemetry is starting',
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true },
   });
   splash.setMenuBarVisibility(false);
@@ -165,7 +165,7 @@ function closeSplash() { if (splash && !splash.isDestroyed()) splash.close(); sp
 
 function createWindow(withSplash) {
   win = new BrowserWindow({
-    width: 1440, height: 940, minWidth: 1000, minHeight: 640, title: 'Telemetry', backgroundColor: '#0e1030', show: !withSplash,
+    width: 1440, height: 940, minWidth: 1000, minHeight: 640, title: 'SI Telemetry', backgroundColor: '#0e1030', show: !withSplash,
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true },
   });
   win.webContents.setWindowOpenHandler(({ url }) => {
@@ -250,7 +250,7 @@ function buildMenu() {
       { type: 'separator' }, { role: 'togglefullscreen' }, { role: 'toggleDevTools' },
     ] },
     { role: 'windowMenu' },
-    { label: 'Help', submenu: [{ label: 'Telemetry Help', click: go('&view=manual') }, { type: 'separator' }, ...updater.menuItems()] },
+    { label: 'Help', submenu: [{ label: 'SI Telemetry Help', click: go('&view=manual') }, { type: 'separator' }, ...updater.menuItems()] },
   ];
   Menu.setApplicationMenu(Menu.buildFromTemplate(template));
 }
@@ -274,7 +274,7 @@ if (!app.requestSingleInstanceLock()) {
       cronTimer = setInterval(runCron, 60 * 60 * 1000);
     } catch (err) {
       closeSplash();
-      dialog.showErrorBox('Telemetry could not start', String(err && err.message ? err.message : err));
+      dialog.showErrorBox('SI Telemetry could not start', String(err && err.message ? err.message : err));
       app.quit();
     }
   });

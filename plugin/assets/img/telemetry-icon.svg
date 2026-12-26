@@ -1,7 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <!-- Telemetry icon for small sizes (taskbar, title bar, 16 to 32 px): just the dial arc and the play triangle. -->
-  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa24a"/><stop offset="1" stop-color="#f1592a"/></linearGradient></defs>
-  <rect x="0" y="0" width="256" height="256" rx="48" fill="url(#bg)"/>
-  <path d="M128 26 A102 102 0 0 1 226 156" fill="none" stroke="#14183c" stroke-width="30" stroke-linecap="round"/>
-  <path d="M92 66 L190 128 L92 190 Z" fill="#ffffff" stroke="#ffffff" stroke-width="16" stroke-linejoin="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><defs>
+    <linearGradient id="telemetrySbg" gradientUnits="userSpaceOnUse" x1="8" y1="8" x2="248" y2="152.0"><stop offset="0" stop-color="#ff9a3d"/><stop offset="1" stop-color="#ff5a2a"/></linearGradient>
+    <linearGradient id="telemetrySgloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity=".02"/></linearGradient>
+    <linearGradient id="telemetrySbevel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+    <linearGradient id="telemetrySstreak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff9a3d" stop-opacity="0"/><stop offset="1" stop-color="#ff9a3d" stop-opacity="1"/></linearGradient>
+    <filter id="telemetrySblur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+  <g transform="rotate(0 128.0 128.0)">
+    <rect x="8" y="20.0" width="240" height="240" rx="56" fill="#000" opacity=".35" filter="url(#telemetrySblur)"/>
+    <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#telemetrySbg)"/>
+    <rect x="10" y="10" width="236" height="115.19999999999999" rx="44.800000000000004" fill="url(#telemetrySgloss)"/>
+    <rect x="9" y="9" width="238" height="238" rx="56" fill="none" stroke="url(#telemetrySbevel)" stroke-width="2"/>
+    <circle cx="58.4" cy="56.0" r="16.8" fill="#ffcc9e" opacity="0"/>
+    <g transform="translate(137.7 132.5) scale(1.7)" opacity=".28"><rect x="-44" y="-22" width="88" height="62" rx="12" stroke="#000" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/><path d="M-20 -46 L0 -24 L20 -46" stroke="#000" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/><path d="M-9 -3 L15 9 L-9 21 Z" fill="#000" stroke="#000" stroke-width="6" stroke-linejoin="round"/></g>
+    <g transform="translate(135.2 129.0) scale(1.7)"><rect x="-44" y="-22" width="88" height="62" rx="12" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/><path d="M-20 -46 L0 -24 L20 -46" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/><path d="M-9 -3 L15 9 L-9 21 Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/></g>
+  </g></svg>
